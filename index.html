@@ -217,6 +217,10 @@
             transition: transform .45s var(--ease);
         }
 
+        .project-img a {
+            display: block;
+        }
+
         .project-img:hover img {
             transform: scale(1.03);
         }
@@ -330,8 +334,8 @@
     <nav>
         <div class="nav-inner"><span class="nav-brand">Daniel Peder Björk</span>
             <ul class="nav-links">
-                <li><a href="#timeline"><span data-sv>Tidslinje</span><span data-en>Timeline</span></a></li>
                 <li><a href="#projects"><span data-sv>Projekt</span><span data-en>Projects</span></a></li>
+                <li><a href="#timeline"><span data-sv>Tidslinje</span><span data-en>Timeline</span></a></li>
             </ul>
             <div class="lang-toggle" role="group" aria-label="Language / Språk"><button id="btn-sv"
                     onclick="setLang('sv')" aria-pressed="true">SV</button><button id="btn-en" onclick="setLang('en')"
@@ -374,6 +378,137 @@
                     src="https://avgangsutstilling.no/images/e42412a5-10cc-f9da-f981-b90f7f968c73-portrait.webp"
                     alt="Daniel Peder Björk" loading="eager" width="200" height="260">
             </div>
+        </div>
+    </section>
+    <!-- ═══ PROJECTS ════════════════════════════════════════════ -->
+    <section id="projects">
+        <div class="container">
+            <div class="projects-intro reading"><span class="label"><span data-sv>Tre sidor av hur jag
+                        arbetar</span><span data-en>Three aspects of how I work</span></span>
+                <h2><span data-sv>Inte tre separata projekt — utan tre perspektiv</span><span data-en>Not three separate
+                        projects — three perspectives</span></h2>
+                <p><span data-sv>Varje projekt lyfter fram en särskild sida av hur jag tänker och
+                        bygger. Tillsammans visar de inte bara vad jag har gjort,
+                        utan hur jag arbetar.</span><span data-en>Each project highlights a particular
+                        facet of how I think and build. Together they show not just what I've done, but
+                        how I work.</span>
+                </p>
+            </div>
+            <div class="brand-bar"><span data-sv>Projekten visar hur jag arbetar med fullstack-system,
+                    autentisering,
+                    användarroller och responsiv UI — relevant för arbetsgivare och produktteam som
+                    söker en junior webbutvecklare med erfarenhet av hela kedjan.</span><span data-en>These projects
+                    show how I work across fullstack systems,
+                    authentication,
+                    user roles and responsive UI — relevant for employers and product teams looking for
+                    a junior web developer with experience across the full stack.</span></div>
+            <!-- ── Sustainability Diary ── -->
+            <article class="project-card">
+                <div class="project-img"><a href="sustainability-diary.html"><img src="imgs/afterREDESIGNIndividual%20report%20Image%5B15%5D.jpg"
+                        alt="Redesigned Sustainability Diary landing page with a clean white card, centered welcome text and login link."
+                        loading="lazy" width="600" height="375"></a></div>
+                <div><span class="project-aspect">Fullstack web application</span>
+                    <h3 class="project-title">Sustainability Diary</h3>
+                    <p class="project-keys">Authentication · Role-based access · Fullstack structure
+                        · Responsive redesign</p>
+                    <p class="project-desc"><span data-sv>En fullstack-webbapplikation där studenter
+                            kan skriva hållbarhetsreflektioner kopplade till kurser,
+                            och lärare kan skapa kurser,
+                            hantera studenter och ge återkoppling. Mitt arbete fokuserade på
+                            autentisering,
+                            rollbaserad åtkomst,
+                            skyddade routes och responsiv UI-redesign.</span><span data-en>Sustainability Diary is a
+                            fullstack web application for students
+                            and teachers working with sustainability reflections. Students can write
+                            diary entries, connect them to courses and receive feedback, while
+                            teachers can create courses, manage students and respond to submissions.
+                            My main work focused on login, registration, password hashing, JWT
+                            authentication, protected routes, role-based rendering and redesigning
+                            the interface to make it cleaner and more responsive.</span></p>
+                    <p class="project-tech">React · Vite · Node.js · Express · MongoDB · JWT ·
+                        Bcrypt</p>
+                    <p class="project-meta">IDG2671 Webprosjekt · Vår 2024 · <span data-sv>Med </span><span
+                            data-en>With </span>Andreas Christiansen,
+                        Maja Celin Brunsvik,
+                        Edgar Dahl </p>
+                    <div class="hero-actions" style="margin-top:1.25rem;"><a class="btn-outline"
+                            href="sustainability-diary.html">View project →</a></div>
+                </div>
+            </article>
+            <!-- ── OccupEye ── -->
+            <article class="project-card rev">
+                <div class="project-img"><a href="occupeye.html"><img
+                        src="https://avgangsutstilling.no/images/e42412a5-10cc-f9da-f981-b90f7f968c73-project-1.webp"
+                        alt="OccupEye screenshot" loading="lazy" width="600" height="375"></a></div>
+                <div><span class="project-aspect"><span data-sv>Aspekt · Idé &amp;
+                            process</span><span data-en>Aspect · Idea &amp;
+                            process</span></span>
+                    <h3 class="project-title">OccupEye</h3>
+                    <p class="project-keys"><span data-sv>Idé → Prototyp · Sensorer ·
+                            Samarbete</span><span data-en>Idea → Prototype · Sensors ·
+                            Collaboration</span></p>
+                    <p class="project-desc"><span data-sv>Ett Web of Things-projekt som ger
+                            studenter bättre översikt över lediga studieplatser på campus via
+                            sensorer. Jag deltog i hela kedjan: från brainstorming och teknikval
+                            till sensorintegration och implementation i frontend och backend.
+                            Det viktigaste med projektet är att göra processen synlig — inte
+                            bara slutresultatet,
+                            utan hur vi kom fram till lösningen.</span><span data-en>A Web of
+                            Things project giving students a better overview of available study
+                            spaces on campus using sensors. I was involved in the whole chain:
+                            from brainstorming and tech choices to sensor integration and
+                            frontend/backend implementation. The most important thing here is
+                            making the process visible — not just the result,
+                            but how we arrived at the solution.</span></p>
+                    <p class="project-meta">IDG3006 Web Of Things · Høst 2025 · <span data-sv>Med </span><span
+                            data-en>With </span>Sarmi Ponnuthurai,
+                        Emma Drevvatne Strømmen,
+                        Isak Edlund Halmrast </p>
+                    <div class="hero-actions" style="margin-top:1.25rem;"><a class="btn-outline"
+                            href="occupeye.html">View project →</a></div>
+                </div>
+            </article>
+            <!-- ── Accessibility ── -->
+            <article class="project-card">
+                <div class="project-img"><a href="accessibility.html"><img
+                        src="https://avgangsutstilling.no/images/e42412a5-10cc-f9da-f981-b90f7f968c73-project-3.webp"
+                        alt="Accessibility project screenshot" loading="lazy" width="600" height="375"></a></div>
+                <div><span class="project-aspect"><span data-sv>Aspekt · Ansvar &amp;
+                            användarperspektiv</span><span data-en>Aspect · Responsibility
+                            &amp;
+                            user perspective</span></span>
+                    <h3 class="project-title"><span data-sv>Tillgänglighet,
+                            bruksvänlighet &amp;
+                            etik</span><span data-en>Accessibility,
+                            Usability &amp;
+
+                            Ethics</span></h3>
+                    <p class="project-keys">WCAG 2.1 AA · Screen reader · <span
+                            data-sv>Tangentbordsnavigering</span><span data-en>Keyboard
+                            navigation</span></p>
+                    <p class="project-desc"><span data-sv>En webbplats om miljökrisen med
+                            starkt fokus på tillgänglighet och användbarhet. Jag byggde och
+                            utvärderade sidan med personas med olika behov,
+                            genomförde usability- och accessibility-utvärderingar och
+                            arbetade med konkreta val som tangentbordsnavigering,
+                            textalternativ och screen reader-stöd. Webbutveckling handlar
+                            inte bara om funktion — det handlar om vem som faktiskt kan
+                            använda det som byggs.</span><span data-en>A website about the
+                            environmental crisis with a strong focus on accessibility and
+                            usability. I built and evaluated the site using personas with
+                            different needs,
+                            conducted usability and accessibility evaluations,
+                            and worked with concrete choices like keyboard navigation,
+                            text alternatives and screen reader support. Web development
+                            isn't only about
+                            function — it's about who can actually use what' s built.</span>
+                    </p>
+                    <p class="project-meta">IDG2012 Tilgjengelighet,
+                        brukervennlighet og etikk · Høst 2024</p>
+                    <div class="hero-actions" style="margin-top:1.25rem;"><a class="btn-outline"
+                            href="accessibility.html">View project →</a></div>
+                </div>
+            </article>
         </div>
     </section>
     <!-- ═══ TIMELINE ════════════════════════════════════════════ -->
@@ -422,138 +557,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-    <!-- ═══ PROJECTS ════════════════════════════════════════════ -->
-    <section id="projects">
-        <div class="container">
-            <div class="projects-intro reading"><span class="label"><span data-sv>Tre sidor av hur jag
-                        arbetar</span><span data-en>Three aspects of how I work</span></span>
-                <h2><span data-sv>Inte tre separata projekt — utan tre perspektiv</span><span data-en>Not three separate
-                        projects — three perspectives</span></h2>
-                <p><span data-sv>Varje projekt lyfter fram en särskild sida av hur jag tänker och
-                        bygger. Tillsammans visar de inte bara vad jag har gjort,
-                        utan hur jag arbetar.</span><span data-en>Each project highlights a particular
-                        facet of how I think and build. Together they show not just what I've done, but
-                        how I work.</span>
-                </p>
-            </div>
-            <div class="brand-bar"><span data-sv>Projekten visar hur jag arbetar med fullstack-system,
-                    autentisering,
-                    användarroller och responsiv UI — relevant för arbetsgivare och produktteam som
-                    söker en junior webbutvecklare med erfarenhet av hela kedjan.</span><span data-en>These projects
-                    show how I work across fullstack systems,
-                    authentication,
-                    user roles and responsive UI — relevant for employers and product teams looking for
-                    a junior web developer with experience across the full stack.</span></div>
-            <!-- ── Sustainability Diary ── -->
-            <article class="project-card">
-                <div class="project-img"><img src="imgs/afterREDESIGNIndividual%20report%20Image%5B15%5D.jpg"
-                        alt="Redesigned Sustainability Diary landing page with a clean white card, centered welcome text and login link."
-                        loading="lazy" width="600" height="375"></div>
-                <div><span class="project-aspect">Fullstack web application</span>
-                    <h3 class="project-title">Sustainability Diary</h3>
-                    <p class="project-keys">Authentication · Role-based access · Fullstack structure
-                        · Responsive redesign</p>
-                    <p class="project-desc"><span data-sv>En fullstack-webbapplikation där studenter
-                            kan skriva hållbarhetsreflektioner kopplade till kurser,
-                            och lärare kan skapa kurser,
-                            hantera studenter och ge återkoppling. Mitt arbete fokuserade på
-                            autentisering,
-                            rollbaserad åtkomst,
-                            skyddade routes och responsiv UI-redesign.</span><span data-en>Sustainability Diary is a
-                            fullstack web application for students
-                            and teachers working with sustainability reflections. Students can write
-                            diary entries, connect them to courses and receive feedback, while
-                            teachers can create courses, manage students and respond to submissions.
-                            My main work focused on login, registration, password hashing, JWT
-                            authentication, protected routes, role-based rendering and redesigning
-                            the interface to make it cleaner and more responsive.</span></p>
-                    <p class="project-tech">React · Vite · Node.js · Express · MongoDB · JWT ·
-                        Bcrypt</p>
-                    <p class="project-meta">IDG2671 Webprosjekt · Vår 2024 · <span data-sv>Med</span><span
-                            data-en>With</span>Andreas Christiansen,
-                        Maja Celin Brunsvik,
-                        Edgar Dahl </p>
-                    <div class="hero-actions" style="margin-top:1.25rem;"><a class="btn-outline"
-                            href="sustainability-diary.html">View case study →</a></div>
-                </div>
-            </article>
-            <!-- ── OccupEye ── -->
-            <article class="project-card rev">
-                <div class="project-img"><img
-                        src="https://avgangsutstilling.no/images/e42412a5-10cc-f9da-f981-b90f7f968c73-project-1.webp"
-                        alt="OccupEye screenshot" loading="lazy" width="600" height="375"></div>
-                <div><span class="project-aspect"><span data-sv>Aspekt · Idé &amp;
-                            process</span><span data-en>Aspect · Idea &amp;
-                            process</span></span>
-                    <h3 class="project-title">OccupEye</h3>
-                    <p class="project-keys"><span data-sv>Idé → Prototyp · Sensorer ·
-                            Samarbete</span><span data-en>Idea → Prototype · Sensors ·
-                            Collaboration</span></p>
-                    <p class="project-desc"><span data-sv>Ett Web of Things-projekt som ger
-                            studenter bättre översikt över lediga studieplatser på campus via
-                            sensorer. Jag deltog i hela kedjan: från brainstorming och teknikval
-                            till sensorintegration och implementation i frontend och backend.
-                            Det viktigaste med projektet är att göra processen synlig — inte
-                            bara slutresultatet,
-                            utan hur vi kom fram till lösningen.</span><span data-en>A Web of
-                            Things project giving students a better overview of available study
-                            spaces on campus using sensors. I was involved in the whole chain:
-                            from brainstorming and tech choices to sensor integration and
-                            frontend/backend implementation. The most important thing here is
-                            making the process visible — not just the result,
-                            but how we arrived at the solution.</span></p>
-                    <p class="project-meta">IDG3006 Web Of Things · Høst 2025 · <span data-sv>Med</span><span
-                            data-en>With</span>Sarmi Ponnuthurai,
-                        Emma Drevvatne Strømmen,
-                        Isak Edlund Halmrast </p>
-                    <div class="hero-actions" style="margin-top:1.25rem;"><a class="btn-outline"
-                            href="occupeye.html">View case study →</a></div>
-                </div>
-            </article>
-            <!-- ── Accessibility ── -->
-            <article class="project-card">
-                <div class="project-img"><img
-                        src="https://avgangsutstilling.no/images/e42412a5-10cc-f9da-f981-b90f7f968c73-project-3.webp"
-                        alt="Accessibility project screenshot" loading="lazy" width="600" height="375"></div>
-                <div><span class="project-aspect"><span data-sv>Aspekt · Ansvar &amp;
-                            användarperspektiv</span><span data-en>Aspect · Responsibility
-                            &amp;
-                            user perspective</span></span>
-                    <h3 class="project-title"><span data-sv>Tillgänglighet,
-                            bruksvänlighet &amp;
-                            etik</span><span data-en>Accessibility,
-                            Usability &amp;
-
-                            Ethics</span></h3>
-                    <p class="project-keys">WCAG 2.1 AA · Screen reader · <span
-                            data-sv>Tangentbordsnavigering</span><span data-en>Keyboard
-                            navigation</span></p>
-                    <p class="project-desc"><span data-sv>En webbplats om miljökrisen med
-                            starkt fokus på tillgänglighet och användbarhet. Jag byggde och
-                            utvärderade sidan med personas med olika behov,
-                            genomförde usability- och accessibility-utvärderingar och
-                            arbetade med konkreta val som tangentbordsnavigering,
-                            textalternativ och screen reader-stöd. Webbutveckling handlar
-                            inte bara om funktion — det handlar om vem som faktiskt kan
-                            använda det som byggs.</span><span data-en>A website about the
-                            environmental crisis with a strong focus on accessibility and
-                            usability. I built and evaluated the site using personas with
-                            different needs,
-                            conducted usability and accessibility evaluations,
-                            and worked with concrete choices like keyboard navigation,
-                            text alternatives and screen reader support. Web development
-                            isn't only about
-                            function — it's about who can actually use what' s built.</span>
-                    </p>
-                    <p class="project-meta">IDG2012 Tilgjengelighet,
-                        brukervennlighet og etikk · Høst 2024</p>
-                    <div class="hero-actions" style="margin-top:1.25rem;"><a class="btn-outline"
-                            href="accessibility.html">View case study
-                            →</a></div>
-                </div>
-            </article>
         </div>
     </section>
     <!-- ═══ FOOTER ══════════════════════════════════════════════ -->
