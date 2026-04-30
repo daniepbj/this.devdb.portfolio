@@ -338,6 +338,21 @@
         }
 
         /* ── Responsive ───────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .split,
+            .hero-logo-row {
+                gap: 2.25rem;
+            }
+
+            .hero-logo-row {
+                grid-template-columns: 1fr 280px;
+            }
+
+            .cs-section {
+                padding: 3.25rem 0;
+            }
+        }
+
         @media (max-width: 760px) {
             .split,
             .split.flip,
@@ -353,6 +368,29 @@
 
             .visual-banner .cs-img {
                 max-height: 260px;
+            }
+
+            .cs-chip {
+                white-space: normal;
+            }
+
+            .summary-card {
+                padding: 1.3rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .cs-hero {
+                padding-top: 2.6rem;
+            }
+
+            .hero-logo-row {
+                padding-bottom: 2rem;
+            }
+
+            .arch-chain {
+                padding: 0.7rem 0.85rem;
+                font-size: 0.74rem;
             }
         }
     </style>

@@ -165,7 +165,7 @@
 
         /* Diagrams — contain so nothing is cropped */
         .cs-img.diagram img {
-            max-height: 280px;
+            max-height: clamp(360px, 42vw, 520px);
             object-fit: contain;
             background: var(--surface-2);
         }
@@ -180,7 +180,7 @@
         /* ── Before / After ───────────────────────────────── */
         .before-after {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
             gap: 1.25rem;
         }
 
@@ -307,6 +307,16 @@
         }
 
         /* ── Responsive ───────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .split {
+                gap: 2.25rem;
+            }
+
+            .cs-section {
+                padding: 3.25rem 0;
+            }
+        }
+
         @media (max-width: 760px) {
 
             .split,
@@ -319,6 +329,34 @@
 
             .cs-section {
                 padding: 2.75rem 0;
+            }
+
+            .cs-chip {
+                white-space: normal;
+            }
+
+            .summary-card {
+                padding: 1.3rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .cs-hero {
+                padding-top: 2.6rem;
+            }
+
+            .callout {
+                padding: 0.9rem 1rem;
+            }
+
+            .step {
+                grid-template-columns: 2rem 1fr;
+                gap: 0.85rem;
+            }
+
+            .step-num {
+                width: 2rem;
+                height: 2rem;
             }
         }
     </style>
@@ -390,12 +428,11 @@
                 </div>
                 <figure>
                     <div class="cs-img">
-                        <img src="imgs/afterREDESIGNIndividual%20report%20Image%5B15%5D.jpg"
-                            alt="Screenshot of the redesigned Sustainability Diary landing page." loading="lazy"
+                        <img src="imgs/beforeREDESIGNIndividual%20report%20Image%5B14%5D.jpg"
+                            alt="Screenshot of the Sustainability Diary landing page before redesign." loading="lazy"
                             width="700" height="420">
                     </div>
-                    <figcaption>Redesigned landing page — cleaner layout, improved spacing and a more professional
-                        visual style.</figcaption>
+                    <figcaption>Original landing page before redesign — baseline for later UI improvements.</figcaption>
                 </figure>
             </div>
         </div>

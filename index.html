@@ -281,14 +281,36 @@
         }
 
         /* ── Responsive (index-specific) ────────────────── */
-        @media (max-width: 720px) {
+        @media (max-width: 1024px) {
+            #hero,
+            #timeline,
+            #projects {
+                padding: 4rem 0;
+            }
+
+            .hero-grid,
+            .project-card {
+                gap: 2rem;
+            }
+
+            .project-card {
+                padding: 2.5rem 0;
+            }
+
+            .tl-desc {
+                max-width: 72px;
+            }
+        }
+
+        @media (max-width: 860px) {
             .hero-grid {
                 grid-template-columns: 1fr;
+                gap: 1.5rem;
             }
 
             .hero-portrait {
-                width: 120px;
-                height: 155px;
+                width: 140px;
+                height: 182px;
             }
 
             .project-card {
@@ -324,6 +346,27 @@
             .tl-desc {
                 text-align: left;
                 max-width: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            #hero,
+            #timeline,
+            #projects {
+                padding: 3.2rem 0;
+            }
+
+            .brand-bar {
+                padding: 0.85rem 1rem;
+                margin-bottom: 2.25rem;
+            }
+
+            .project-title {
+                font-size: 1.15rem;
+            }
+
+            .hero-actions {
+                gap: 0.55rem;
             }
         }
     </style>
