@@ -4,365 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sustainability Diary — Daniel Peder Björk</title>
+    <title>Sustainability Diary - Daniel Peder Björk</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* ── Hero ─────────────────────────────────────────── */
-        .cs-hero {
-            padding: 3.5rem 0 0;
-            background: linear-gradient(180deg, #e8e0ce 0%, var(--bg) 100%);
-            border-bottom: 1px solid var(--border);
-            overflow: hidden;
-        }
-
-        /* ── Meta chips (top of hero) ─────────────────────── */
-        .cs-meta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 2rem;
-        }
-
-        .cs-chip {
-            display: inline-flex;
-            align-items: center;
-            font-size: 0.67rem;
-            font-weight: 700;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            padding: 0.25rem 0.65rem;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--muted);
-            white-space: nowrap;
-        }
-
-        .cs-chip.blue {
-            border-color: rgba(184, 95, 48, 0.28);
-            background: rgba(184, 95, 48, 0.07);
-            color: var(--blue);
-        }
-
-        .cs-chip.amber {
-            border-color: rgba(196, 152, 32, 0.28);
-            background: rgba(196, 152, 32, 0.07);
-            color: var(--amber);
-        }
-
-        /* ── Title ────────────────────────────────────────── */
-        .cs-hero h1 {
-            font-size: clamp(2.4rem, 6vw, 3.8rem);
-            margin-bottom: 0.65rem;
-            background: linear-gradient(120deg, var(--text) 40%, var(--blue) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .cs-subtitle {
-            font-size: 1rem;
-            color: var(--muted);
-            max-width: 560px;
-            margin-bottom: 1.75rem;
-            line-height: 1.65;
-        }
-
-        .cs-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: var(--muted);
-            border: 1px solid var(--border);
-            padding: 0.35rem 0.9rem;
-            border-radius: 5px;
-            margin-bottom: 2.75rem;
-            transition: border-color 0.2s, color 0.2s;
-        }
-
-        .cs-back:hover {
-            color: var(--text);
-            border-color: var(--muted);
-            text-decoration: none;
-        }
-
-        /* Hero image bleeds to edge at bottom of hero section */
-        .hero-img-strip {
-            overflow: hidden;
-            border: 1px solid var(--border);
-            border-bottom: none;
-            border-radius: 8px 8px 0 0;
-        }
-
-        .hero-img-strip img {
-            width: 100%;
-            display: block;
-            max-height: 460px;
-            object-fit: cover;
-            object-position: top;
-        }
-
-        /* ── Case study sections ──────────────────────────── */
-        .cs-section {
-            padding: 4rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .cs-section.tinted {
-            background: var(--surface);
-        }
-
-        /* ── Section index label ──────────────────────────── */
-        .sec-idx {
-            display: inline-block;
-            font-size: 0.63rem;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--blue);
-            margin-bottom: 0.4rem;
-        }
-
-        .sec-idx.amber {
-            color: var(--amber);
-        }
-
-        /* ── Split (two-col) layout ───────────────────────── */
-        .split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
-
-        .split.flip {
-            direction: rtl;
-        }
-
-        .split.flip>* {
-            direction: ltr;
-        }
-
-        .split-text h2 {
-            margin-bottom: 1rem;
-        }
-
-        /* ── Shared image wrapper ─────────────────────────── */
-        .cs-img {
-            border-radius: 7px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-        }
-
-        .cs-img img {
-            width: 100%;
-            display: block;
-            height: auto;
-        }
-
-        /* Diagrams — contain so nothing is cropped */
-        .cs-img.diagram img {
-            max-height: clamp(360px, 42vw, 520px);
-            object-fit: contain;
-            background: var(--surface-2);
-        }
-
-        figcaption {
-            font-size: 0.74rem;
-            color: var(--muted);
-            margin-top: 0.6rem;
-            line-height: 1.4;
-        }
-
-        /* ── Before / After ───────────────────────────────── */
-        .before-after {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-        }
-
-        .ba-wrap {
-            position: relative;
-        }
-
-        .ba-tag {
-            position: absolute;
-            top: 0.55rem;
-            left: 0.55rem;
-            font-size: 0.6rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            padding: 0.18rem 0.5rem;
-            border-radius: 3px;
-            z-index: 1;
-            backdrop-filter: blur(4px);
-        }
-
-        .ba-tag.before {
-            background: rgba(246, 240, 228, 0.90);
-            border: 1px solid var(--border);
-            color: var(--muted);
-        }
-
-        .ba-tag.after {
-            background: rgba(184, 95, 48, 0.88);
-            color: #fff;
-        }
-
-        /* ── Image pair (2-col) ───────────────────────────── */
-        .img-pair {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-
-        /* ── Process steps ────────────────────────────────── */
-        .step-list {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .step {
-            display: grid;
-            grid-template-columns: 2.4rem 1fr;
-            gap: 1.25rem;
-            align-items: start;
-        }
-
-        .step-num {
-            width: 2.4rem;
-            height: 2.4rem;
-            border-radius: 50%;
-            background: rgba(184, 95, 48, 0.09);
-            border: 1px solid rgba(184, 95, 48, 0.22);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--blue);
-            flex-shrink: 0;
-        }
-
-        .step-body h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: 0.35rem;
-        }
-
-        .step-body p {
-            font-size: 0.875rem;
-        }
-
-        /* ── Tech tags ────────────────────────────────────── */
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-top: 1.4rem;
-        }
-
-        .tech-tag {
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 0.22rem 0.6rem;
-            border-radius: 4px;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        /* ── Callout ──────────────────────────────────────── */
-        .callout {
-            background: rgba(184, 95, 48, 0.05);
-            border: 1px solid rgba(184, 95, 48, 0.17);
-            border-left: 3px solid var(--blue);
-            border-radius: 6px;
-            padding: 1rem 1.35rem;
-            margin-top: 1.5rem;
-            font-size: 0.85rem;
-            color: var(--muted);
-            line-height: 1.65;
-        }
-
-        /* ── Summary card ─────────────────────────────────── */
-        .summary-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.75rem 2rem;
-            margin-top: 1.75rem;
-        }
-
-        .summary-card p {
-            font-size: 0.95rem;
-            line-height: 1.75;
-        }
-
-        /* ── Responsive ───────────────────────────────────── */
-        @media (max-width: 1024px) {
-            .split {
-                gap: 2.25rem;
-            }
-
-            .cs-section {
-                padding: 3.25rem 0;
-            }
-        }
-
-        @media (max-width: 760px) {
-
-            .split,
-            .split.flip,
-            .before-after,
-            .img-pair {
-                grid-template-columns: 1fr;
-                direction: ltr;
-            }
-
-            .cs-section {
-                padding: 2.75rem 0;
-            }
-
-            .cs-chip {
-                white-space: normal;
-            }
-
-            .summary-card {
-                padding: 1.3rem 1.2rem;
-            }
-        }
-
-        @media (max-width: 560px) {
-            .cs-hero {
-                padding-top: 2.6rem;
-            }
-
-            .callout {
-                padding: 0.9rem 1rem;
-            }
-
-            .step {
-                grid-template-columns: 2rem 1fr;
-                gap: 0.85rem;
-            }
-
-            .step-num {
-                width: 2rem;
-                height: 2rem;
-            }
-        }
-    </style>
 </head>
 
-<body>
+<body class="page-sustainability">
 
     <!-- ═══ NAV ═══════════════════════════════════════════════ -->
     <nav>
@@ -397,7 +43,7 @@
 
             <!-- 2. Title below chips -->
             <h1>Sustainability Diary</h1>
-            <p class="cs-subtitle">A fullstack web application for sustainability reflection in education —
+            <p class="cs-subtitle">A fullstack web application for sustainability reflection in education -
                 authentication, protected routes, role-based interfaces and a full UI redesign.</p>
 
             <!-- 3. Back link only, no dead external links -->
@@ -406,18 +52,18 @@
             <!-- 4. Hero image at bottom of header, bleeds to edge -->
             <div class="hero-img-strip">
                 <img src="imgs/afterREDESIGNIndividual%20report%20Image%5B15%5D.jpg"
-                    alt="Screenshot of the redesigned Sustainability Diary landing page." loading="eager" width="1080"
-                    height="460">
+                    alt="Screenshot of the redesigned Sustainability Diary landing page. Also used in the IDG2671 class report."
+                    loading="eager" width="1080" height="460">
             </div>
         </div>
     </section>
 
-    <!-- ═══ 01 — OVERVIEW ════════════════════════════════════════ -->
+    <!-- ═══ 01 - OVERVIEW ════════════════════════════════════════ -->
     <section class="cs-section" id="overview">
         <div class="container">
             <div class="split">
                 <div class="split-text">
-                    <span class="sec-idx">01 — Overview</span>
+                    <span class="sec-idx">01 - Overview</span>
                     <h2>What is Sustainability Diary?</h2>
                     <p>Sustainability Diary is a fullstack web application developed as part of a group project at NTNU.
                         The application was designed as a digital diary and communication tool where students can write
@@ -429,21 +75,22 @@
                 <figure>
                     <div class="cs-img">
                         <img src="imgs/beforeREDESIGNIndividual%20report%20Image%5B14%5D.jpg"
-                            alt="Screenshot of the Sustainability Diary landing page before redesign." loading="lazy"
-                            width="700" height="420">
+                            alt="Screenshot of the Sustainability Diary landing page before redesign. Also used in the IDG2671 class report."
+                            loading="lazy" width="700" height="420">
                     </div>
-                    <figcaption>Original landing page before redesign — baseline for later UI improvements.</figcaption>
+                    <figcaption>Original landing page before redesign - baseline for later UI improvements. Also used in
+                        the IDG2671 class report.</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
-    <!-- ═══ 02 — PROBLEM ═════════════════════════════════════════ -->
+    <!-- ═══ 02 - PROBLEM ═════════════════════════════════════════ -->
     <section class="cs-section tinted">
         <div class="container">
             <div class="split flip">
                 <div class="split-text">
-                    <span class="sec-idx amber">02 — Problem</span>
+                    <span class="sec-idx amber">02 - Problem</span>
                     <h2>Two users, one system</h2>
                     <p>The project needed to support two different user groups: students and teachers. Students needed a
                         place to document reflections and follow their own learning process, while teachers needed a way
@@ -454,29 +101,29 @@
                 <figure>
                     <div class="cs-img">
                         <img src="imgs/IDG2671%20Group%20report%20%20Image%5B11%5D%20login%20reg%20flow.jpg"
-                            alt="Flowchart showing the login and registration process for student and teacher users."
+                            alt="Flowchart showing the login and registration process for student and teacher users. Also used in the IDG2671 class report."
                             loading="lazy" width="700" height="420">
                     </div>
-                    <figcaption>User flow — how registration, login and roles connect students and teachers to different
-                        dashboards.</figcaption>
+                    <figcaption>User flow - how registration, login and roles connect students and teachers to different
+                        dashboards. Also used in the IDG2671 class report.</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
-    <!-- ═══ 03 — MY ROLE ══════════════════════════════════════════ -->
+    <!-- ═══ 03 - MY ROLE ══════════════════════════════════════════ -->
     <section class="cs-section" id="my-role">
         <div class="container">
             <div class="split">
                 <div class="split-text">
-                    <span class="sec-idx">03 — My role</span>
+                    <span class="sec-idx">03 - My role</span>
                     <h2>What I built</h2>
                     <p>My main contribution was the authentication and access-control part of the application. I
                         implemented login and registration on both frontend and backend, password hashing with bcrypt,
                         JWT-based authentication and protected routes.</p>
                     <p>I also worked with role-based rendering, so that students and teachers were directed to different
                         areas of the application based on their role.</p>
-                    <p>On top of the technical work, I redesigned the UI — cleaner layout, improved spacing, shadows,
+                    <p>On top of the technical work, I redesigned the UI - cleaner layout, improved spacing, shadows,
                         transitions, a more minimal color palette and better responsiveness.</p>
                     <div class="callout">
                         My work made sure the application knew who was logged in, whether they were a student or a
@@ -489,19 +136,21 @@
                             <div class="cs-img ba-wrap">
                                 <span class="ba-tag before">Before</span>
                                 <img src="imgs/beforeREDESIGNIndividual%20report%20Image%5B14%5D.jpg"
-                                    alt="Screenshot of the old Sustainability Diary landing page before redesign."
+                                    alt="Screenshot of the old Sustainability Diary landing page before redesign. Also used in the IDG2671 class report."
                                     loading="lazy" width="600" height="380">
                             </div>
-                            <figcaption>Before: heavier, more cluttered interface.</figcaption>
+                            <figcaption>Before: heavier, more cluttered interface. Also used in the IDG2671 class
+                                report.</figcaption>
                         </figure>
                         <figure>
                             <div class="cs-img ba-wrap">
                                 <span class="ba-tag after">After</span>
                                 <img src="imgs/afterREDESIGNIndividual%20report%20Image%5B15%5D.jpg"
-                                    alt="Screenshot of the redesigned Sustainability Diary landing page after redesign."
+                                    alt="Screenshot of the redesigned Sustainability Diary landing page after redesign. Also used in the IDG2671 class report."
                                     loading="lazy" width="600" height="380">
                             </div>
-                            <figcaption>After: cleaner, more minimal interface.</figcaption>
+                            <figcaption>After: cleaner, more minimal interface. Also used in the IDG2671 class report.
+                            </figcaption>
                         </figure>
                     </div>
                 </div>
@@ -509,12 +158,12 @@
         </div>
     </section>
 
-    <!-- ═══ 04 — PROCESS ══════════════════════════════════════════ -->
+    <!-- ═══ 04 - PROCESS ══════════════════════════════════════════ -->
     <section class="cs-section tinted" id="process">
         <div class="container">
-            <span class="sec-idx amber">04 — Process</span>
+            <span class="sec-idx amber">04 - Process</span>
             <h2>How it came together</h2>
-            <p style="max-width:600px; margin-top:0.5rem;">Starting from user roles and information architecture, then
+            <p class="maxw-600 mt-05">Starting from user roles and information architecture, then
                 working through authentication, routing and redesign.</p>
 
             <div class="step-list">
@@ -553,39 +202,41 @@
                     <div class="step-body">
                         <h3>UI redesign</h3>
                         <p>After the main functionality was working, I focused on making the interface calmer, cleaner
-                            and more professional — improving spacing, visual hierarchy, colors and responsiveness
+                            and more professional - improving spacing, visual hierarchy, colors and responsiveness
                             across the application.</p>
                     </div>
                 </div>
             </div>
 
-            <div class="img-pair" style="margin-top: 2.75rem;">
+            <div class="img-pair mt-275">
                 <figure>
                     <div class="cs-img diagram">
                         <img src="imgs/IDG2671%20Group%20report%20%20Image%5B6%5D.png"
-                            alt="Diagram showing the student interface structure in Sustainability Diary."
+                            alt="Diagram showing the student interface structure in Sustainability Diary. Also used in the IDG2671 class report."
                             loading="lazy" width="600" height="420">
                     </div>
-                    <figcaption>Student page structure — navigation and reflection flow.</figcaption>
+                    <figcaption>Student page structure - navigation and reflection flow. Also used in the IDG2671 class
+                        report.</figcaption>
                 </figure>
                 <figure>
                     <div class="cs-img diagram">
                         <img src="imgs/IDG2671%20Group%20report%20%20Image%5B7%5D.png"
-                            alt="Diagram showing the teacher interface structure in Sustainability Diary."
+                            alt="Diagram showing the teacher interface structure in Sustainability Diary. Also used in the IDG2671 class report."
                             loading="lazy" width="600" height="420">
                     </div>
-                    <figcaption>Teacher page structure — courses, submissions and profile.</figcaption>
+                    <figcaption>Teacher page structure - courses, submissions and profile. Also used in the IDG2671
+                        class report.</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
-    <!-- ═══ 05 — TECHNICAL SOLUTION ══════════════════════════════ -->
+    <!-- ═══ 05 - TECHNICAL SOLUTION ══════════════════════════════ -->
     <section class="cs-section" id="technical">
         <div class="container">
             <div class="split">
                 <div class="split-text">
-                    <span class="sec-idx">05 — Technical solution</span>
+                    <span class="sec-idx">05 - Technical solution</span>
                     <h2>Stack and architecture</h2>
                     <p>The frontend was built with React and Vite. React Router handled routing, Axios handled API
                         requests and Quill provided rich text formatting in diary reflections.</p>
@@ -608,22 +259,23 @@
                 <figure>
                     <div class="cs-img">
                         <img src="imgs/IDG2671%20Group%20report%20%20Image%5B12%5D.jpg"
-                            alt="Technical architecture diagram showing frontend, backend and MongoDB database structure."
+                            alt="Technical architecture diagram showing frontend, backend and MongoDB database structure. Also used in the IDG2671 class report."
                             loading="lazy" width="700" height="480">
                     </div>
-                    <figcaption>Architecture overview — React frontend, Express backend and MongoDB database.
+                    <figcaption>Architecture overview - React frontend, Express backend and MongoDB database.
+                        Also used in the IDG2671 class report.
                     </figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
-    <!-- ═══ 06 — RESULT ═══════════════════════════════════════════ -->
+    <!-- ═══ 06 - RESULT ═══════════════════════════════════════════ -->
     <section class="cs-section tinted" id="result">
         <div class="container">
             <div class="split flip">
                 <div class="split-text">
-                    <span class="sec-idx amber">06 — Result</span>
+                    <span class="sec-idx amber">06 - Result</span>
                     <h2>What was delivered</h2>
                     <p>The final result was a working web application where users could register, log in and access
                         different parts of the system depending on their role.</p>
@@ -634,22 +286,22 @@
                 <figure>
                     <div class="cs-img">
                         <img src="imgs/My%20Diary%20%20New%20Reflection%20screenshots%20Group%20report%2C%20pages%2018%E2%80%9319%20.png"
-                            alt="Screenshots of the My Diary and New Reflection pages in Sustainability Diary."
+                            alt="Screenshots of the My Diary and New Reflection pages in Sustainability Diary. Also used in the IDG2671 class report."
                             loading="lazy" width="700" height="420">
                     </div>
-                    <figcaption>Student diary flow — creating, formatting and submitting reflections connected to
-                        courses.</figcaption>
+                    <figcaption>Student diary flow - creating, formatting and submitting reflections connected to
+                        courses. Also used in the IDG2671 class report.</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
-    <!-- ═══ 07 — PROOF OF CONTRIBUTION ═══════════════════════════ -->
+    <!-- ═══ 07 - PROOF OF CONTRIBUTION ═══════════════════════════ -->
     <section class="cs-section">
         <div class="container">
             <div class="split">
                 <div class="split-text">
-                    <span class="sec-idx">07 — Documented work</span>
+                    <span class="sec-idx">07 - Documented work</span>
                     <h2>Proof of contribution</h2>
                     <p>The commit history documents my work across protected routes, authentication logic and role-based
                         rendering. These were central to how the application worked as a whole.</p>
@@ -657,20 +309,21 @@
                 <figure>
                     <div class="cs-img">
                         <img src="imgs/Individual%20report%20Image%5B11%5Dgit%20commit.jpg"
-                            alt="GitHub commit screenshot showing code contribution to protected routes and role-based rendering."
+                            alt="GitHub commit screenshot showing code contribution to protected routes and role-based rendering. Also used in the IDG2671 class report."
                             loading="lazy" width="700" height="420">
                     </div>
-                    <figcaption>GitHub commit history — protected routes, authentication and role-based rendering.
+                    <figcaption>GitHub commit history - protected routes, authentication and role-based rendering.
+                        Also used in the IDG2671 class report.
                     </figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
-    <!-- ═══ 08 — REFLECTION ═══════════════════════════════════════ -->
-    <section class="cs-section" id="reflection" style="border-bottom:none;">
+    <!-- ═══ 08 - REFLECTION ═══════════════════════════════════════ -->
+    <section class="cs-section no-border-bottom" id="reflection">
         <div class="container reading">
-            <span class="sec-idx amber">08 — Reflection</span>
+            <span class="sec-idx amber">08 - Reflection</span>
             <h2>What I take from this project</h2>
             <p>This project is important in my portfolio because it shows several skills that are relevant for future
                 employers: fullstack development, authentication, protected routing, database-connected functionality,
@@ -681,10 +334,10 @@
                 process. I would also use TypeScript and structure the styling in a more maintainable way.</p>
             <div class="summary-card">
                 <p>Even with those possible improvements, the project was an important step in my development as a web
-                    developer because it connected many parts of real application development — fullstack structure,
-                    user roles, auth and UI — into one working product.</p>
+                    developer because it connected many parts of real application development - fullstack structure,
+                    user roles, auth and UI - into one working product.</p>
             </div>
-            <div style="margin-top:2rem;">
+            <div class="mt-2">
                 <a class="cs-back" href="index.html#projects">← Back to all projects</a>
             </div>
         </div>
@@ -697,7 +350,7 @@
             <nav class="footer-links" aria-label="External links">
                 <a href="https://avgangsutstilling.no/web/daniel-peder-bjork/" target="_blank" rel="noopener">Exhibition
                     page ↗</a>
-                <a href="https://github.com/daniepbj" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://daniepbj.github.io/this.devdb.portfolio/" target="_blank" rel="noopener">GitHub ↗</a>
             </nav>
         </div>
     </footer>
